@@ -4,13 +4,13 @@
 
 ### Changes
 
-*   No changes in behavior. Built with updated build tooling.
+*   Nothing changes in game. This release only updates the build tooling.
 
 ## 2.0.0
 
 ### Upgrading from 1.0.x
 
-Settings moved from `config/pathlighter-common.toml` to two files, and most keys were renamed. Each player's own settings live in `config/pathlighter-client.toml`. The server's defaults for players without Pathlighter, and its limits, live in `config/pathlighter-server.toml`. Pathlighter ignores the old file, so copy any values you changed into the new ones.
+The settings moved out of `config/pathlighter-common.toml` into two files, and I renamed most of the keys. Your own settings are in `config/pathlighter-client.toml`. The server's limits, and its defaults for players without Pathlighter, are in `config/pathlighter-server.toml`. Pathlighter ignores the old file, so copy over any values you changed.
 
 | 1.0.x key | 2.0.0 key |
 |---|---|
@@ -25,15 +25,15 @@ Settings moved from `config/pathlighter-common.toml` to two files, and most keys
 | `disableWhileSneaking` | `pauseWhileSneaking` |
 | `placementDistance` | `torchSpacing` |
 
-`/pathlighter toggle` and the toggle key now switch Pathlighter for the player who uses them, not for the whole server. A player who had the mod switched off under 1.0.x starts 2.0.0 with it on and needs to toggle it again.
+`/pathlighter toggle` and the toggle key now switch Pathlighter for you alone, not for the whole server. If you had the mod switched off in 1.0.x, it starts on in 2.0.0 and you need to toggle it again.
 
 ### Changes
 
-*   Each player chooses their own placement and crafting settings. A server can turn off auto-crafting, set a minimum torch spacing, and enforce a ground blacklist for every player.
-*   Torches replace short grass, ferns, and single snow layers, and are placed on soul sand and mud.
-*   Auto-crafting uses coal, charcoal, and sticks from the offhand.
-*   A placement refused by a land-claim mod no longer flickers in the world or uses up coal and sticks.
-*   Nothing is placed above the build height, by dead players, or by players riding a mount.
+*   You choose your own placement and crafting settings. A server can still turn off auto-crafting, set a minimum torch spacing, and enforce a ground blacklist for everyone.
+*   Torches replace short grass, ferns, and single snow layers, and they can go on soul sand and mud.
+*   Auto-crafting uses coal, charcoal, and sticks from your offhand.
+*   When a land-claim mod refuses a placement, the torch no longer flickers in the world and you no longer lose coal and sticks.
+*   Nothing is placed above the build height, or while you're dead or riding a mount.
 *   Creative players get torches without carrying any.
 *   Hoes count as mining tools again.
 *   Placed torches trigger sculk sensors, the placed-block advancement criterion, and the torch "used" statistic.

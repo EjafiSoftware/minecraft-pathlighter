@@ -1,32 +1,32 @@
 # Pathlighter
 
-Pathlighter places torches at your feet as you walk through dark areas, so caves and night paths stay lit without stopping to place them by hand.
+Pathlighter places torches at your feet as you walk through the dark, so you can keep mining or exploring without stopping to light the way.
 
 # Features
 
-*   **Placement**: Places a torch at your feet when the light there is at or below the configured threshold. Light counts block light and skylight for the current time of day, so the open surface gets torches at night but not during the day. A torch replaces short grass, ferns, and a single snow layer, the same way a hand-placed torch does.
-*   **Spacing**: Keeps the configured minimum distance from the last torch Pathlighter placed for you. Spacing counts only that torch, and only while you are in the dimension it was placed in. The position isn't saved, so it's forgotten when you die or log out.
-*   **Auto-crafting**: When you run out of torches, Pathlighter crafts four torches from one coal or charcoal and one stick, from your inventory or offhand. It keeps the configured coal and stick reserves, and it only crafts when the four torches fit in your inventory.
-*   **Sneak to pause**: Sneaking stops placement.
-*   **Mining tool requirement**: Optionally places torches only while you hold a pickaxe, shovel, axe, or hoe.
-*   **Ground blacklist**: Torches are never placed on blacklisted ground blocks, such as glass or ice.
-*   **Build permissions**: Nothing is placed in adventure or spectator mode, inside spawn protection, or where a land-claim mod refuses the placement. A refused placement leaves the world and your inventory unchanged.
-*   **Creative mode**: Creative players get torches without carrying any, and nothing is taken from their inventory.
+*   **Placement**: You get a torch at your feet whenever the light there is at or below your threshold. Light counts both block light and skylight at the current time of day, so you get torches on the surface at night and none during the day. A torch replaces short grass, ferns, and a single layer of snow, just like one you place by hand.
+*   **Spacing**: Pathlighter won't place a torch closer than your spacing setting to the last one it placed for you. It only remembers that one torch, and only while you stay in the dimension where it was placed. It doesn't save the position, so it forgets it when you die or log out.
+*   **Auto-crafting**: When you run out of torches, Pathlighter crafts four more from one coal or charcoal and one stick. It looks in your inventory and your offhand, leaves your coal and stick reserves alone, and only crafts when all four torches fit in your inventory.
+*   **Sneak to pause**: Sneak and it stops placing torches.
+*   **Mining tool requirement**: By default it only places torches while you're holding a pickaxe, shovel, axe, or hoe. You can turn that off.
+*   **Ground blacklist**: It never puts a torch on a block in your blacklist. Glass and ice are on it by default.
+*   **Build permissions**: It places nothing in adventure or spectator mode, inside spawn protection, or where a land-claim mod refuses the placement. When a placement is refused, the world and your inventory stay as they were.
+*   **Creative mode**: In creative you don't need to carry torches, and it takes nothing from your inventory.
 *   **Languages**: English, German, Spanish, French, Japanese, and Chinese.
 
 # Usage
 
-*   **Command**: `/pathlighter toggle` turns Pathlighter on or off for the player who runs it. It needs no operator permission.
-*   **Keybinding**: Press **V** (changeable in Controls) to toggle Pathlighter for yourself.
-*   **Per-player choice**: A player's own on/off choice is saved with that player and kept through death. Players who never toggled follow the `enabledByDefault` setting, including after it changes.
+*   **Command**: `/pathlighter toggle` turns Pathlighter on or off for you. You don't need to be an operator.
+*   **Keybinding**: Press **V** to toggle it for yourself. You can rebind the key in Controls.
+*   **Per-player choice**: Your on/off choice is saved with your player and is kept when you die. If you've never toggled it, you follow the server's `enabledByDefault` setting, even when the server changes it later.
 
 # Configuration
 
-Each player chooses their own settings, and the server sets defaults and limits.
+Every player picks their own settings. The server sets the defaults and the limits.
 
 ## Player settings
 
-A player's settings live in `config/pathlighter-client.toml` and can be edited from the in-game config screen at any time, including while connected to a server. Pathlighter sends them to the server when the player joins and again whenever they change, and the server keeps them with that player through death.
+Your settings are in `config/pathlighter-client.toml`. You can change them from the in-game config screen at any time, even while you're connected to a server. Pathlighter sends them to the server when you join and again whenever you change them, and the server keeps them with your player when you die.
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -41,9 +41,9 @@ A player's settings live in `config/pathlighter-client.toml` and can be edited f
 
 ## Server settings
 
-The server settings live in `config/pathlighter-server.toml`, which all worlds share. To give one world its own settings, copy that file into the world's `serverconfig/` folder. The in-game config screen can edit them only while a single-player world is open.
+The server settings are in `config/pathlighter-server.toml`, and every world shares that file. If one world needs its own settings, copy the file into that world's `serverconfig/` folder. The in-game config screen can only edit them while you have a single-player world open.
 
-The server file holds the same eight player keys. They apply to players who don't have Pathlighter installed. The server file also holds the following keys, which apply to every player.
+The server file has the same eight player keys, which apply to players who don't have Pathlighter installed. It also has these four keys, which apply to everyone.
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -54,9 +54,9 @@ The server file holds the same eight player keys. They apply to players who don'
 
 # Multiplayer
 
-All placement and crafting runs on the server. Players without Pathlighter installed can join a server that has it and use `/pathlighter toggle`, and they get the server's player settings. A client with Pathlighter installed can join a server without it, and the toggle key then reports that Pathlighter isn't installed on that server.
+All of the placement and crafting happens on the server. Players without Pathlighter can join a server that has it and use `/pathlighter toggle`, and they get the server's player settings. If you have Pathlighter and join a server that doesn't, the toggle key tells you it isn't installed there.
 
-Pathlighter checks each player every 5 ticks and reads only the blocks at that player's feet, so its cost grows only with the number of players online.
+Pathlighter checks the block under each player's feet every 5 ticks, so its performance impact scales with the number of players online.  At normal server loads, the performance impact is negligible.
 
 # Requirements
 
