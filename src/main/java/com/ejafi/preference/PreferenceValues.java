@@ -21,6 +21,10 @@ public record PreferenceValues(
         ModConfigSpec.IntValue stickReserve) {
     public static final int MIN_TORCH_SPACING = 1;
     public static final int MAX_TORCH_SPACING = 16;
+    static final int MIN_LIGHT_THRESHOLD = 0;
+    static final int MAX_LIGHT_THRESHOLD = LightEngine.MAX_LEVEL;
+    static final int MIN_RESERVE = 0;
+    static final int MAX_RESERVE = 64;
     private static final List<String> NO_NOTE = List.of();
     private static final List<String> PLAYER_DEFAULTS_NOTE =
             List.of("Applies to players who don't have Pathlighter installed");
@@ -57,7 +61,7 @@ public record PreferenceValues(
                 builder.comment(composeComment(
                                 "Places a torch where the light at a player's feet is at or below this level (0-15)",
                                 note))
-                        .defineInRange("lightThreshold", 7, 0, LightEngine.MAX_LEVEL),
+                        .defineInRange("lightThreshold", 7, MIN_LIGHT_THRESHOLD, MAX_LIGHT_THRESHOLD),
                 builder.comment(composeComment("Minimum distance in blocks between torches a player places", note))
                         .defineInRange("torchSpacing", 4, MIN_TORCH_SPACING, MAX_TORCH_SPACING),
                 builder.comment(composeComment("Only place torches while holding a pickaxe, shovel, axe, or hoe", note))
@@ -76,9 +80,9 @@ public record PreferenceValues(
                         .define("autoCraft", true),
                 builder.comment(composeComment(
                                 "Coal and charcoal that auto-crafting always leaves in the inventory", note))
-                        .defineInRange("coalReserve", 0, 0, 64),
+                        .defineInRange("coalReserve", 0, MIN_RESERVE, MAX_RESERVE),
                 builder.comment(composeComment("Sticks that auto-crafting always leaves in the inventory", note))
-                        .defineInRange("stickReserve", 0, 0, 64));
+                        .defineInRange("stickReserve", 0, MIN_RESERVE, MAX_RESERVE));
     }
 
     private static String[] composeComment(String description, List<String> note) {

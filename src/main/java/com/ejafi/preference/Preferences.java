@@ -9,9 +9,15 @@ import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 
 public record Preferences(PlacementRules placement, CraftingRules crafting) {
+    private static final Codec<Integer> RESERVE_CODEC =
+            Codec.intRange(PreferenceValues.MIN_RESERVE, PreferenceValues.MAX_RESERVE);
     private static final Codec<PlacementRules> PLACEMENT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    Codec.INT.fieldOf("light_threshold").forGetter(PlacementRules::lightThreshold),
-                    Codec.INT.fieldOf("spacing").forGetter(PlacementRules::spacing),
+                    Codec.intRange(PreferenceValues.MIN_LIGHT_THRESHOLD, PreferenceValues.MAX_LIGHT_THRESHOLD)
+                            .fieldOf("light_threshold")
+                            .forGetter(PlacementRules::lightThreshold),
+                    Codec.intRange(PreferenceValues.MIN_TORCH_SPACING, PreferenceValues.MAX_TORCH_SPACING)
+                            .fieldOf("spacing")
+                            .forGetter(PlacementRules::spacing),
                     Codec.BOOL.fieldOf("require_mining_tool").forGetter(PlacementRules::requireMiningTool),
                     Codec.BOOL.fieldOf("pause_while_sneaking").forGetter(PlacementRules::pauseWhileSneaking),
                     ResourceLocation.CODEC
@@ -22,8 +28,8 @@ public record Preferences(PlacementRules placement, CraftingRules crafting) {
             .apply(instance, PlacementRules::new));
     private static final Codec<CraftingRules> CRAFTING_CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     Codec.BOOL.fieldOf("auto_craft").forGetter(CraftingRules::autoCraft),
-                    Codec.INT.fieldOf("coal_reserve").forGetter(CraftingRules::coalReserve),
-                    Codec.INT.fieldOf("stick_reserve").forGetter(CraftingRules::stickReserve))
+                    RESERVE_CODEC.fieldOf("coal_reserve").forGetter(CraftingRules::coalReserve),
+                    RESERVE_CODEC.fieldOf("stick_reserve").forGetter(CraftingRules::stickReserve))
             .apply(instance, CraftingRules::new));
     static final Codec<Preferences> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     PLACEMENT_CODEC.fieldOf("placement").forGetter(Preferences::placement),

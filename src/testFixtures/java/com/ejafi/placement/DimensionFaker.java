@@ -12,12 +12,12 @@ final class DimensionFaker {
     private DimensionFaker() {}
 
     static ResourceKey<Level> generate() {
-        return FAKER.options().nextElement(DIMENSIONS);
+        return FAKER.selection().oneOf(DIMENSIONS);
     }
 
     static ResourceKey<Level> generateOtherThan(ResourceKey<Level> excluded) {
-        return FAKER.options()
-                .nextElement(DIMENSIONS.stream()
+        return FAKER.selection()
+                .oneOf(DIMENSIONS.stream()
                         .filter(dimension -> !dimension.equals(excluded))
                         .toList());
     }
