@@ -29,6 +29,11 @@ final class InventoryFaker {
         return this;
     }
 
+    InventoryFaker withStack(ItemStack stack) {
+        stacks.add(stack);
+        return this;
+    }
+
     InventoryFaker withOffhand(Item item, int count) {
         this.offhand = new ItemStack(item, count);
         return this;

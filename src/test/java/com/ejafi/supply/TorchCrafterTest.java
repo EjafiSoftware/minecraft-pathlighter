@@ -4,7 +4,10 @@ import static com.ejafi.supply.TorchCrafter.TORCHES_PER_CRAFT;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import net.datafaker.Faker;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.junit.jupiter.api.Test;
 
@@ -26,6 +29,24 @@ class TorchCrafterTest {
         new TorchCrafter(rules).craftBatch(inventory);
 
         assertThat(Stock.takeStock(inventory)).isEqualTo(new Stock(TORCHES_PER_CRAFT, 0, coal - 1, 0, sticks - 1));
+    }
+
+    @Test
+    void craftBatch_leavesNamedTorchesAlone_whenTheyHaveRoomInTheirStack() {
+        ItemStack named = new ItemStack(Items.TORCH);
+        named.set(
+                DataComponents.CUSTOM_NAME, Component.literal(FAKER.funnyName().name()));
+        Container inventory = new InventoryFaker()
+                .withStack(named)
+                .withItems(Items.COAL, 1)
+                .withItems(Items.STICK, 1)
+                .generate();
+        CraftingRules rules = new CraftingRulesFaker().withoutReserves().generate();
+
+        new TorchCrafter(rules).craftBatch(inventory);
+
+        assertThat(inventory.getItem(0).getCount()).isEqualTo(named.getCount());
+        assertThat(Stock.takeStock(inventory).torches()).isEqualTo(named.getCount() + TORCHES_PER_CRAFT);
     }
 
     @Test

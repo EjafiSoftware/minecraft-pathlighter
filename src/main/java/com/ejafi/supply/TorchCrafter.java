@@ -50,9 +50,13 @@ final class TorchCrafter {
                     if (stack.isEmpty()) {
                         return Items.TORCH.getDefaultMaxStackSize();
                     }
-                    return stack.is(Items.TORCH) ? stack.getMaxStackSize() - stack.getCount() : 0;
+                    return canStackTorches(stack) ? stack.getMaxStackSize() - stack.getCount() : 0;
                 })
                 .sum();
+    }
+
+    private static boolean canStackTorches(ItemStack stack) {
+        return ItemStack.isSameItemSameComponents(stack, new ItemStack(Items.TORCH));
     }
 
     private static void removeOne(Container inventory, Set<Item> items) {
@@ -67,7 +71,7 @@ final class TorchCrafter {
         int remaining = TORCHES_PER_CRAFT;
         for (int slot : CarriedSlots.listStorageSlots(inventory).toArray()) {
             ItemStack stack = inventory.getItem(slot);
-            if (remaining > 0 && stack.is(Items.TORCH)) {
+            if (remaining > 0 && canStackTorches(stack)) {
                 int added = Math.min(remaining, stack.getMaxStackSize() - stack.getCount());
                 stack.grow(added);
                 remaining -= added;
