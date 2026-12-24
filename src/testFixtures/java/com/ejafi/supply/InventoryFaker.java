@@ -46,7 +46,7 @@ final class InventoryFaker {
         }
         if (junkInFreeSlots) {
             for (int slot = stacks.size(); slot < Inventory.INVENTORY_SIZE; slot++) {
-                ItemStack junk = new ItemStack(FAKER.options().nextElement(JUNK));
+                ItemStack junk = new ItemStack(FAKER.selection().oneOf(JUNK));
                 junk.setCount(junk.getMaxStackSize());
                 inventory.setItem(slot, junk);
             }
